@@ -2,6 +2,8 @@ from pathlib import Path
 
 import pandas as pd
 
+import mlflow
+
 from pycaret.classification import (
     setup,
     compare_models,
@@ -16,7 +18,11 @@ DATA_DIR = BASE_DIR / "data"
 MODELS_DIR = BASE_DIR / "models"
 REPORTS_DIR = BASE_DIR / "reports"
 
+MLFLOW_TRACKING_URI = "http://127.0.0.1:5000"
+
 def train_model(data: pd.DataFrame):
+
+    mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
 
     setup(
         data=data,
@@ -26,7 +32,10 @@ def train_model(data: pd.DataFrame):
         fold=3,
         n_jobs=1,
         html=False,
-        verbose=True,
+        verbose=False,
+        log_experiment = True,
+        experiment_name = "adult-income-retraining",
+        log_plots= False,
     )
 
     best_model = compare_models(

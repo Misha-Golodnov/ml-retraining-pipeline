@@ -1,0 +1,20 @@
+artifact_path: model
+flavors:
+  catboost:
+    catboost_version: 1.2.10
+    code: null
+    data: model.cb
+    model_type: CatBoostClassifier
+    save_format: cbm
+  python_function:
+    data: model.cb
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.catboost
+    python_version: 3.11.9
+mlflow_version: 2.17.2
+model_size_bytes: 1168792
+model_uuid: e988a745940a48feb1edb6c492de9f2b
+run_id: b69404596c274a8cabc1716b835d5d10
+utc_time_created: '2026-12-20 10:50:18.946818'
