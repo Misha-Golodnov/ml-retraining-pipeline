@@ -4,6 +4,8 @@ import pandas as pd
 
 import mlflow
 
+import os
+
 from pycaret.classification import (
     setup,
     compare_models,
@@ -18,7 +20,7 @@ DATA_DIR = BASE_DIR / "data"
 MODELS_DIR = BASE_DIR / "models"
 REPORTS_DIR = BASE_DIR / "reports"
 
-MLFLOW_TRACKING_URI = "http://127.0.0.1:5000"
+MLFLOW_TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI","http://127.0.0.1:5000")
 
 def train_model(data: pd.DataFrame):
 

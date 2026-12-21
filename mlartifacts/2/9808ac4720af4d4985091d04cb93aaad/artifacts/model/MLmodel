@@ -1,0 +1,38 @@
+artifact_path: model
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.11.11
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.4.2
+mlflow_version: 2.17.2
+model_size_bytes: 378709
+model_uuid: ae5d9f15e5064a7284ec860b09165d71
+run_id: 9808ac4720af4d4985091d04cb93aaad
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "long", "name": "age", "required": true}, {"type": "string",
+    "name": "workclass", "required": true}, {"type": "long", "name": "fnlwgt", "required":
+    true}, {"type": "string", "name": "education", "required": true}, {"type": "long",
+    "name": "education-num", "required": true}, {"type": "string", "name": "marital-status",
+    "required": true}, {"type": "string", "name": "occupation", "required": true},
+    {"type": "string", "name": "relationship", "required": true}, {"type": "string",
+    "name": "race", "required": true}, {"type": "string", "name": "sex", "required":
+    true}, {"type": "long", "name": "capital-gain", "required": true}, {"type": "long",
+    "name": "capital-loss", "required": true}, {"type": "long", "name": "hours-per-week",
+    "required": true}, {"type": "string", "name": "native-country", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int8", "shape": [-1]}}]'
+  params: null
+utc_time_created: '2026-12-21 18:31:34.650681'

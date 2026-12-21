@@ -1,14 +1,15 @@
 from pathlib import Path
 
 import mlflow
-import mlflow.catboost
+
 import mlflow.sklearn
 
 from mlflow.tracking import MlflowClient
-from catboost import CatBoostClassifier
 from pycaret.classification import load_model
 
 import pandas as pd
+
+import os
 
 from sklearn.metrics import (
 accuracy_score,
@@ -25,8 +26,11 @@ from mlflow.models import infer_signature
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 MODELS_DIR = BASE_DIR / "models"
+REPORTS_DIR = BASE_DIR / "reports"
 
-MLFOW_TRACKING_URI = "http://127.0.0.1:5000"
+MLFLOW_TRACKING_URI = os.getenv(
+    "MLFLOW_TRACKING_URI",
+    "http://127.0.0.1:5000")
 
 MODEL_NAME = "adult-income-classifier"
 EXPERIMENT_NAME = "adult-income-registry"
@@ -36,14 +40,16 @@ DATA_DIR = BASE_DIR / "data"
 MIN_F1 = 0.64
 MIN_ACCURACY = 0.80
 
-mlflow.set_tracking_uri(MLFOW_TRACKING_URI)
-mlflow.set_experiment(EXPERIMENT_NAME)
-
-client = MlflowClient()
-
-
 
 def register_production_model():
+
+    import mlflow.catboost
+    from catboost import CatBoostClassifier
+
+    mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
+    mlflow.set_experiment(EXPERIMENT_NAME)
+
+    client = MlflowClient()
 
     model = CatBoostClassifier()
 
@@ -81,48 +87,57 @@ def register_production_model():
 
 
 
-def evaluate_candidate(model, data: pd.DataFrame) -> dict:
+def get_candidate_metrics() -> dict:
 
-    y_true = data["class"]
+    results = pd.read_csv(REPORTS_DIR / "automl_results.csv")
 
-    X = data.drop(columns=["class"])
+    best_result = results.iloc[0]
 
-    predictions = predict_model(
-        model,
-        data=X,
-        verbose=False
-    )
+    return {
+        "accuracy": float(best_result["Accuracy"]),
+        "precision": float(best_result["Prec."]),
+        "recall": float(best_result["Recall"]),
+        "f1": float(best_result["F1"]),
 
-    y_pred = predictions["prediction_label"]
-
-    metrics = {
-        "accuracy": accuracy_score(y_true, y_pred),
-        "precision": precision_score(y_true, y_pred),
-        "recall": recall_score(y_true, y_pred),
-        "f1": f1_score(y_true, y_pred),
     }
 
-    return metrics
+
 
 
 
 
 def register_staging_model():
 
-    model = load_model(
-        str(MODELS_DIR / "best_model")
-    )
+    print("Environment URI:", os.getenv("MLFLOW_TRACKING_URI"))
+    print("Configured URI:", MLFLOW_TRACKING_URI)
+
+    mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
+
+    print("Active MLflow URI:", mlflow.get_tracking_uri())
+
+    mlflow.set_experiment(EXPERIMENT_NAME)
+
+    client = MlflowClient()
+
+    mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
+    mlflow.set_experiment(EXPERIMENT_NAME)
+
+    client = MlflowClient()
+
+    model = load_model(str(MODELS_DIR / "best_model"))
 
     data = pd.read_csv(DATA_DIR / "retrain.csv")
 
-    metrics = evaluate_candidate(model, data)
+    metrics = get_candidate_metrics()
 
-    print("Candidate metrics:", metrics)
-
-    with mlflow.start_run(run_name="candidate_lightgbm"):
+    with mlflow.start_run(run_name="candidate_model"):
 
         mlflow.set_tag("model_role", "candidate")
-        mlflow.set_tag("evaluation_dataset","retrain")
+
+        mlflow.set_tag(
+            "evaluation_dataset",
+            "3-fold cross-validation"
+        )
 
         mlflow.log_metrics(metrics)
 
@@ -130,42 +145,40 @@ def register_staging_model():
             metrics["f1"] < MIN_F1
             or metrics["accuracy"] < MIN_ACCURACY
         ):
-            print("Candidate rejected")
+            print("Model rejected:", metrics)
             return None
 
-    X = data.drop(columns=["class"])
-    input_example = X.head(5)
+        input_example = data.drop(
+            columns=["class"]
+        ).head(5)
 
-    signature = infer_signature(
-        input_example,
-        model.predict(input_example)
-    )
+        signature = infer_signature(
+            input_example,
+            model.predict(input_example)
+        )
 
-    model_info = mlflow.sklearn.log_model(
-        sk_model=model,
-        artifact_path="model",
-        signature=signature,
-        input_example=input_example
-    )
+        model_info = mlflow.sklearn.log_model(
+            sk_model=model,
+            artifact_path="model",
+            signature=signature,
+            input_example=input_example
+        )
 
-    registered_model = mlflow.register_model(
-        model_uri=model_info.model_uri,
-        name=MODEL_NAME,
-    )
+        model_version = mlflow.register_model(
+            model_uri=model_info.model_uri,
+            name=MODEL_NAME
+        )
 
     client.transition_model_version_stage(
         name=MODEL_NAME,
-        version=registered_model.version,
+        version=model_version.version,
         stage="Staging",
         archive_existing_versions=True
     )
 
-    print(
-        f"Staging model registered: "
-        f"version {registered_model.version}"
-    )
+    print("Staging model version:", model_version.version)
 
-    return registered_model.version
+    return model_version.version
 
 
 

@@ -1765,3 +1765,11 @@ Please also refer to the documentation for alternative solver options:
 2026-12-20 14:32:32,798:WARNING:D:\Best_proger_ever\3 sem\ml-retraining-pipeline\src\model_registry.py:156: FutureWarning: ``mlflow.tracking.client.MlflowClient.transition_model_version_stage`` is deprecated since 2.9.0. Model registry stages will be removed in a future major release. To learn more about the deprecation of model registry stages, see our migration guide here: https://mlflow.org/docs/latest/model-registry.html#migrating-from-stages
   client.transition_model_version_stage(
 
+2026-12-21 20:14:14,813:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2026-12-21 20:14:14,813:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2026-12-21 20:14:14,813:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.
+2026-12-21 20:14:14,813:WARNING:
+'cuml' is a soft dependency and not included in the pycaret installation. Please run: `pip install cuml` to install.

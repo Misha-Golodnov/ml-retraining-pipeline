@@ -1,0 +1,93 @@
+[2026-12-21T18:08:58.442+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-21T18:08:58.479+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: ml_retraining_pipeline.retrain_model manual__2026-12-21T18:08:47.327384+00:00 [queued]>
+[2026-12-21T18:08:58.494+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: ml_retraining_pipeline.retrain_model manual__2026-12-21T18:08:47.327384+00:00 [queued]>
+[2026-12-21T18:08:58.497+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 1
+[2026-12-21T18:08:58.514+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): retrain_model> on 2026-12-21 18:08:47.327384+00:00
+[2026-12-21T18:08:58.526+0000] {standard_task_runner.py:72} INFO - Started process 1293 to run task
+[2026-12-21T18:08:58.529+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'ml_retraining_pipeline', 'retrain_model', 'manual__2026-12-21T18:08:47.327384+00:00', '--job-id', '16', '--raw', '--subdir', 'DAGS_FOLDER/retraining_dag.py', '--cfg-path', '/tmp/tmpoqes6n8h']
+[2026-12-21T18:08:58.535+0000] {standard_task_runner.py:105} INFO - Job 16: Subtask retrain_model
+[2026-12-21T18:08:58.608+0000] {task_command.py:467} INFO - Running <TaskInstance: ml_retraining_pipeline.retrain_model manual__2026-12-21T18:08:47.327384+00:00 [running]> on host e36a3b1a61f9
+[2026-12-21T18:08:58.716+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='ml_retraining_pipeline' AIRFLOW_CTX_TASK_ID='retrain_model' AIRFLOW_CTX_EXECUTION_DATE='2026-12-21T18:08:47.327384+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-12-21T18:08:47.327384+00:00'
+[2026-12-21T18:08:58.720+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-21T18:09:09.392+0000] {job.py:229} INFO - Heartbeat recovered after 11.04 seconds
+[2026-12-21T18:09:17.392+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:17 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+[2026-12-21T18:09:18.175+0000] {logging_mixin.py:190} WARNING - Processing:   0%|          | 0/25 [00:00<?, ?it/s]
+[2026-12-21T18:09:22.566+0000] {logging_mixin.py:190} WARNING - Processing:  20%|##        | 5/25 [00:04<00:17,  1.14it/s]
+[2026-12-21T18:09:22.790+0000] {logging_mixin.py:190} WARNING - Processing:  28%|##8       | 7/25 [00:04<00:10,  1.67it/s]
+[2026-12-21T18:09:23.527+0000] {logging_mixin.py:190} WARNING - Processing:  36%|###6      | 9/25 [00:05<00:08,  1.92it/s]
+[2026-12-21T18:09:23.675+0000] {logging_mixin.py:190} WARNING - Processing:  44%|####4     | 11/25 [00:05<00:05,  2.67it/s]
+[2026-12-21T18:09:25.428+0000] {logging_mixin.py:190} WARNING - Processing:  52%|#####2    | 13/25 [00:07<00:06,  1.87it/s]
+[2026-12-21T18:09:25.581+0000] {logging_mixin.py:190} WARNING - Processing:  60%|######    | 15/25 [00:07<00:03,  2.56it/s]
+[2026-12-21T18:09:27.319+0000] {logging_mixin.py:190} WARNING - Processing:  68%|######8   | 17/25 [00:09<00:04,  1.86it/s]
+[2026-12-21T18:09:27.460+0000] {logging_mixin.py:190} WARNING - Processing:  76%|#######6  | 19/25 [00:09<00:02,  2.53it/s]
+[2026-12-21T18:09:28.358+0000] {logging_mixin.py:190} WARNING - Processing:  84%|########4 | 21/25 [00:10<00:01,  2.43it/s]
+[2026-12-21T18:09:28.520+0000] {logging_mixin.py:190} WARNING - Processing:  92%|#########2| 23/25 [00:10<00:00,  3.21it/s]
+[2026-12-21T18:09:28.860+0000] {logging_mixin.py:190} WARNING - Processing: 100%|##########| 25/25 [00:10<00:00,  3.72it/s]
+[2026-12-21T18:09:28.894+0000] {logging_mixin.py:190} WARNING -                                                            
+[2026-12-21T18:09:36.041+0000] {job.py:229} INFO - Heartbeat recovered after 11.23 seconds
+[2026-12-21T18:09:40.377+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:40 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-21T18:09:40.755+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:40 INFO mlflow.tracking._tracking_service.client: 🏃 View run Light Gradient Boosting Machine at: http://host.docker.internal:5000/#/experiments/1/runs/bcc1ad63f5704af5bc8f8732d2a28cf2.
+[2026-12-21T18:09:40.758+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:40 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://host.docker.internal:5000/#/experiments/1.
+[2026-12-21T18:09:41.797+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:41 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-21T18:09:41.995+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:41 INFO mlflow.tracking._tracking_service.client: 🏃 View run Gradient Boosting Classifier at: http://host.docker.internal:5000/#/experiments/1/runs/3ec676a59c7b441ab977a17d9ac29777.
+[2026-12-21T18:09:41.999+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:41 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://host.docker.internal:5000/#/experiments/1.
+[2026-12-21T18:09:53.504+0000] {job.py:229} INFO - Heartbeat recovered after 11.45 seconds
+[2026-12-21T18:09:53.844+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:53 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-21T18:09:54.031+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:54 INFO mlflow.tracking._tracking_service.client: 🏃 View run Random Forest Classifier at: http://host.docker.internal:5000/#/experiments/1/runs/df6ab5bc33ad417ba0247b7db1242e1e.
+[2026-12-21T18:09:54.032+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:54 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://host.docker.internal:5000/#/experiments/1.
+[2026-12-21T18:09:54.748+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:54 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-21T18:09:54.984+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:54 INFO mlflow.tracking._tracking_service.client: 🏃 View run Logistic Regression at: http://host.docker.internal:5000/#/experiments/1/runs/7c67536f76584f45b32fa63a28cfce14.
+[2026-12-21T18:09:54.986+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:54 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://host.docker.internal:5000/#/experiments/1.
+[2026-12-21T18:09:55.608+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:55 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-21T18:09:55.768+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:55 INFO mlflow.tracking._tracking_service.client: 🏃 View run Decision Tree Classifier at: http://host.docker.internal:5000/#/experiments/1/runs/348c9c247f794d6d988ab16114d39cb6.
+[2026-12-21T18:09:55.770+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:55 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://host.docker.internal:5000/#/experiments/1.
+[2026-12-21T18:09:55.996+0000] {logging_mixin.py:190} INFO -                                     Model  Accuracy     AUC  Recall   Prec.  \
+lightgbm  Light Gradient Boosting Machine    0.8522  0.9003  0.6084  0.7228   
+gbc          Gradient Boosting Classifier    0.8544  0.9088  0.5691  0.7543   
+rf               Random Forest Classifier    0.8471  0.8926  0.5772  0.7225   
+lr                    Logistic Regression    0.8477  0.8760  0.5732  0.7238   
+dt               Decision Tree Classifier    0.8065  0.7376  0.6070  0.5877   
+
+              F1   Kappa     MCC  TT (Sec)  
+lightgbm  0.6602  0.5667  0.5705    0.2967  
+gbc       0.6473  0.5582  0.5678    0.5767  
+rf        0.6405  0.5450  0.5514    0.5833  
+lr        0.6376  0.5433  0.5505    1.4600  
+dt        0.5969  0.4697  0.4700    0.2433  
+[2026-12-21T18:09:56.009+0000] {logging_mixin.py:190} INFO -                                     Model  Accuracy  ...     MCC  TT (Sec)
+lightgbm  Light Gradient Boosting Machine    0.8522  ...  0.5705    0.2967
+gbc          Gradient Boosting Classifier    0.8544  ...  0.5678    0.5767
+rf               Random Forest Classifier    0.8471  ...  0.5514    0.5833
+lr                    Logistic Regression    0.8477  ...  0.5505    1.4600
+dt               Decision Tree Classifier    0.8065  ...  0.4700    0.2433
+
+[5 rows x 9 columns]
+[2026-12-21T18:09:56.010+0000] {logging_mixin.py:190} INFO - 
+Best model: LGBMClassifier
+[2026-12-21T18:09:56.940+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:56 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+[2026-12-21T18:09:57.278+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:57 INFO mlflow.tracking._tracking_service.client: 🏃 View run Light Gradient Boosting Machine at: http://host.docker.internal:5000/#/experiments/1/runs/2e6dbbcba202422d8fed227e70f5c237.
+[2026-12-21T18:09:57.284+0000] {logging_mixin.py:190} WARNING - 2026/12/21 18:09:57 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://host.docker.internal:5000/#/experiments/1.
+[2026-12-21T18:09:58.502+0000] {logging_mixin.py:190} INFO - Transformation Pipeline and Model Successfully Saved
+[2026-12-21T18:09:58.597+0000] {job.py:229} INFO - Heartbeat recovered after 10.60 seconds
+[2026-12-21T18:10:03.823+0000] {python.py:240} INFO - Done. Returned value was: None
+[2026-12-21T18:10:11.326+0000] {job.py:229} INFO - Heartbeat recovered after 12.74 seconds
+[2026-12-21T18:10:11.350+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-21T18:10:11.372+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=ml_retraining_pipeline, task_id=retrain_model, run_id=manual__2026-12-21T18:08:47.327384+00:00, execution_date=20261221T180847, start_date=20261221T180858, end_date=20261221T181011
+[2026-12-21T18:10:11.945+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-21T18:10:12.203+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-21T18:10:12.219+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
