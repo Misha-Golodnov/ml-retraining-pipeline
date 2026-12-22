@@ -841,3 +841,80 @@
 [2026-12-22T19:12:04.284+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:12:04.284+0000] {dag.py:3239} INFO - Sync 1 DAGs
 [2026-12-22T19:12:04.323+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:12:04.323+0000] {dag.py:4180} INFO - Setting next_dagrun for ml_retraining_pipeline to 2026-12-22 00:00:00+00:00, run_after=2026-12-23 00:00:00+00:00
 [2026-12-22T19:12:04.348+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retraining_dag.py took 0.559 seconds
+[2026-12-22T19:12:34.596+0000] {processor.py:186} INFO - Started process (PID=1077) to work on /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:12:34.597+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retraining_dag.py for tasks to queue
+[2026-12-22T19:12:34.601+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:12:34.601+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:12:35.290+0000] {processor.py:925} INFO - DAG(s) 'ml_retraining_pipeline' retrieved from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:12:35.375+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:12:35.374+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-22T19:12:35.412+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:12:35.411+0000] {dag.py:4180} INFO - Setting next_dagrun for ml_retraining_pipeline to 2026-12-22 00:00:00+00:00, run_after=2026-12-23 00:00:00+00:00
+[2026-12-22T19:12:35.440+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retraining_dag.py took 0.854 seconds
+[2026-12-22T19:13:05.742+0000] {processor.py:186} INFO - Started process (PID=1083) to work on /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:13:05.744+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retraining_dag.py for tasks to queue
+[2026-12-22T19:13:05.755+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:13:05.754+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:13:06.464+0000] {processor.py:925} INFO - DAG(s) 'ml_retraining_pipeline' retrieved from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:13:06.518+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:13:06.517+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-22T19:13:06.560+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:13:06.560+0000] {dag.py:4180} INFO - Setting next_dagrun for ml_retraining_pipeline to 2026-12-22 00:00:00+00:00, run_after=2026-12-23 00:00:00+00:00
+[2026-12-22T19:13:06.586+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retraining_dag.py took 0.862 seconds
+[2026-12-22T19:13:36.878+0000] {processor.py:186} INFO - Started process (PID=1089) to work on /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:13:36.884+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retraining_dag.py for tasks to queue
+[2026-12-22T19:13:36.895+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:13:36.895+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:13:37.293+0000] {processor.py:925} INFO - DAG(s) 'ml_retraining_pipeline' retrieved from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:13:37.368+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:13:37.367+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-22T19:13:37.465+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:13:37.465+0000] {dag.py:4180} INFO - Setting next_dagrun for ml_retraining_pipeline to 2026-12-22 00:00:00+00:00, run_after=2026-12-23 00:00:00+00:00
+[2026-12-22T19:13:37.505+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retraining_dag.py took 0.674 seconds
+[2026-12-22T19:14:07.797+0000] {processor.py:186} INFO - Started process (PID=1095) to work on /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:14:07.798+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retraining_dag.py for tasks to queue
+[2026-12-22T19:14:07.801+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:14:07.801+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:14:08.097+0000] {processor.py:925} INFO - DAG(s) 'ml_retraining_pipeline' retrieved from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:14:08.129+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:14:08.129+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-22T19:14:08.153+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:14:08.153+0000] {dag.py:4180} INFO - Setting next_dagrun for ml_retraining_pipeline to 2026-12-22 00:00:00+00:00, run_after=2026-12-23 00:00:00+00:00
+[2026-12-22T19:14:08.175+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retraining_dag.py took 0.388 seconds
+[2026-12-22T19:14:38.389+0000] {processor.py:186} INFO - Started process (PID=1101) to work on /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:14:38.391+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retraining_dag.py for tasks to queue
+[2026-12-22T19:14:38.395+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:14:38.394+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:14:38.776+0000] {processor.py:925} INFO - DAG(s) 'ml_retraining_pipeline' retrieved from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:14:38.821+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:14:38.821+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-22T19:14:38.873+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:14:38.872+0000] {dag.py:4180} INFO - Setting next_dagrun for ml_retraining_pipeline to 2026-12-22 00:00:00+00:00, run_after=2026-12-23 00:00:00+00:00
+[2026-12-22T19:14:38.964+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retraining_dag.py took 0.584 seconds
+[2026-12-22T19:15:09.308+0000] {processor.py:186} INFO - Started process (PID=1107) to work on /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:15:09.310+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retraining_dag.py for tasks to queue
+[2026-12-22T19:15:09.325+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:15:09.323+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:15:10.181+0000] {processor.py:925} INFO - DAG(s) 'ml_retraining_pipeline' retrieved from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:15:10.283+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:15:10.282+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-22T19:15:10.362+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:15:10.362+0000] {dag.py:4180} INFO - Setting next_dagrun for ml_retraining_pipeline to 2026-12-22 00:00:00+00:00, run_after=2026-12-23 00:00:00+00:00
+[2026-12-22T19:15:10.396+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retraining_dag.py took 1.113 seconds
+[2026-12-22T19:15:40.511+0000] {processor.py:186} INFO - Started process (PID=1113) to work on /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:15:40.513+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retraining_dag.py for tasks to queue
+[2026-12-22T19:15:40.517+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:15:40.516+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:15:41.097+0000] {processor.py:925} INFO - DAG(s) 'ml_retraining_pipeline' retrieved from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:15:41.136+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:15:41.136+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-22T19:15:41.207+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:15:41.207+0000] {dag.py:4180} INFO - Setting next_dagrun for ml_retraining_pipeline to 2026-12-22 00:00:00+00:00, run_after=2026-12-23 00:00:00+00:00
+[2026-12-22T19:15:41.258+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retraining_dag.py took 0.782 seconds
+[2026-12-22T19:16:11.542+0000] {processor.py:186} INFO - Started process (PID=1119) to work on /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:16:11.548+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retraining_dag.py for tasks to queue
+[2026-12-22T19:16:11.563+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:16:11.563+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:16:12.096+0000] {processor.py:925} INFO - DAG(s) 'ml_retraining_pipeline' retrieved from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:16:12.188+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:16:12.188+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-22T19:16:12.253+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:16:12.252+0000] {dag.py:4180} INFO - Setting next_dagrun for ml_retraining_pipeline to 2026-12-22 00:00:00+00:00, run_after=2026-12-23 00:00:00+00:00
+[2026-12-22T19:16:12.289+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retraining_dag.py took 0.759 seconds
+[2026-12-22T19:16:42.518+0000] {processor.py:186} INFO - Started process (PID=1125) to work on /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:16:42.520+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retraining_dag.py for tasks to queue
+[2026-12-22T19:16:42.526+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:16:42.525+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:16:43.029+0000] {processor.py:925} INFO - DAG(s) 'ml_retraining_pipeline' retrieved from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:16:43.144+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:16:43.143+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-22T19:16:43.228+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:16:43.228+0000] {dag.py:4180} INFO - Setting next_dagrun for ml_retraining_pipeline to 2026-12-22 00:00:00+00:00, run_after=2026-12-23 00:00:00+00:00
+[2026-12-22T19:16:43.270+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retraining_dag.py took 0.765 seconds
+[2026-12-22T19:17:13.560+0000] {processor.py:186} INFO - Started process (PID=1131) to work on /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:17:13.564+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retraining_dag.py for tasks to queue
+[2026-12-22T19:17:13.580+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:17:13.579+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:17:14.073+0000] {processor.py:925} INFO - DAG(s) 'ml_retraining_pipeline' retrieved from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:17:14.124+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:17:14.123+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-22T19:17:14.155+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:17:14.155+0000] {dag.py:4180} INFO - Setting next_dagrun for ml_retraining_pipeline to 2026-12-22 00:00:00+00:00, run_after=2026-12-23 00:00:00+00:00
+[2026-12-22T19:17:14.180+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retraining_dag.py took 0.641 seconds
+[2026-12-22T19:17:44.641+0000] {processor.py:186} INFO - Started process (PID=1137) to work on /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:17:44.645+0000] {processor.py:914} INFO - Processing file /opt/airflow/dags/retraining_dag.py for tasks to queue
+[2026-12-22T19:17:44.677+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:17:44.674+0000] {dagbag.py:588} INFO - Filling up the DagBag from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:17:45.699+0000] {processor.py:925} INFO - DAG(s) 'ml_retraining_pipeline' retrieved from /opt/airflow/dags/retraining_dag.py
+[2026-12-22T19:17:45.771+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:17:45.771+0000] {dag.py:3239} INFO - Sync 1 DAGs
+[2026-12-22T19:17:45.825+0000] {logging_mixin.py:190} INFO - [2026-12-22T19:17:45.825+0000] {dag.py:4180} INFO - Setting next_dagrun for ml_retraining_pipeline to 2026-12-22 00:00:00+00:00, run_after=2026-12-23 00:00:00+00:00
+[2026-12-22T19:17:45.856+0000] {processor.py:208} INFO - Processing /opt/airflow/dags/retraining_dag.py took 1.256 seconds
