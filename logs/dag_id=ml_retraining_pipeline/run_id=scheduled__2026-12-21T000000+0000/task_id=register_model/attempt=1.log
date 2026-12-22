@@ -1,0 +1,54 @@
+[2026-12-22T18:10:55.702+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-22T18:10:55.827+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: ml_retraining_pipeline.register_model scheduled__2026-12-21T00:00:00+00:00 [queued]>
+[2026-12-22T18:10:55.871+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: ml_retraining_pipeline.register_model scheduled__2026-12-21T00:00:00+00:00 [queued]>
+[2026-12-22T18:10:55.874+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 1
+[2026-12-22T18:10:55.929+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): register_model> on 2026-12-21 00:00:00+00:00
+[2026-12-22T18:10:55.952+0000] {standard_task_runner.py:72} INFO - Started process 309 to run task
+[2026-12-22T18:10:56.011+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'ml_retraining_pipeline', 'register_model', 'scheduled__2026-12-21T00:00:00+00:00', '--job-id', '26', '--raw', '--subdir', 'DAGS_FOLDER/retraining_dag.py', '--cfg-path', '/tmp/tmpx3xev_b9']
+[2026-12-22T18:10:56.037+0000] {standard_task_runner.py:105} INFO - Job 26: Subtask register_model
+[2026-12-22T18:10:56.397+0000] {task_command.py:467} INFO - Running <TaskInstance: ml_retraining_pipeline.register_model scheduled__2026-12-21T00:00:00+00:00 [running]> on host e36a3b1a61f9
+[2026-12-22T18:10:56.579+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='ml_retraining_pipeline' AIRFLOW_CTX_TASK_ID='register_model' AIRFLOW_CTX_EXECUTION_DATE='2026-12-21T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-21T00:00:00+00:00'
+[2026-12-22T18:10:56.584+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-22T18:11:04.028+0000] {logging_mixin.py:190} INFO - Environment URI: http://host.docker.internal:5000
+[2026-12-22T18:11:04.030+0000] {logging_mixin.py:190} INFO - Configured URI: http://host.docker.internal:5000
+[2026-12-22T18:11:04.032+0000] {logging_mixin.py:190} INFO - Active MLflow URI: http://host.docker.internal:5000
+[2026-12-22T18:11:04.324+0000] {logging_mixin.py:190} INFO - Transformation Pipeline and Model Successfully Loaded
+[2026-12-22T18:11:04.477+0000] {logging_mixin.py:190} WARNING - 2026/12/22 18:11:04 WARNING mlflow.utils.git_utils: Failed to import Git (the Git executable is probably not on your PATH), so Git SHA is not available. Error: Failed to initialize: Bad git executable.
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - warn|w|warning|log|l|1: for a warning message (logging level CRITICAL, displayed by default)
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+[2026-12-22T18:11:12.552+0000] {logging_mixin.py:190} WARNING - Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]
+[2026-12-22T18:11:12.917+0000] {logging_mixin.py:190} WARNING - Downloading artifacts:  14%|#4        | 1/7 [00:00<00:02,  2.75it/s]
+[2026-12-22T18:11:12.927+0000] {logging_mixin.py:190} WARNING - Downloading artifacts:  14%|#4        | 1/7 [00:00<00:02,  2.75it/s]
+[2026-12-22T18:11:12.935+0000] {logging_mixin.py:190} WARNING - Downloading artifacts:  29%|##8       | 2/7 [00:00<00:01,  2.75it/s]
+[2026-12-22T18:11:12.951+0000] {logging_mixin.py:190} WARNING - Downloading artifacts:  43%|####2     | 3/7 [00:00<00:01,  2.75it/s]
+[2026-12-22T18:11:12.955+0000] {logging_mixin.py:190} WARNING - Downloading artifacts:  57%|#####7    | 4/7 [00:00<00:01,  2.75it/s]
+[2026-12-22T18:11:12.970+0000] {logging_mixin.py:190} WARNING - Downloading artifacts:  71%|#######1  | 5/7 [00:00<00:00,  2.75it/s]
+[2026-12-22T18:11:12.974+0000] {logging_mixin.py:190} WARNING - Downloading artifacts:  86%|########5 | 6/7 [00:00<00:00,  2.75it/s]
+[2026-12-22T18:11:13.351+0000] {logging_mixin.py:190} WARNING - Downloading artifacts: 100%|##########| 7/7 [00:00<00:00,  9.74it/s]
+[2026-12-22T18:11:13.354+0000] {logging_mixin.py:190} WARNING - Downloading artifacts: 100%|##########| 7/7 [00:00<00:00,  9.74it/s]
+[2026-12-22T18:11:13.356+0000] {logging_mixin.py:190} WARNING - Downloading artifacts: 100%|##########| 7/7 [00:00<00:00,  8.72it/s]
+[2026-12-22T18:11:13.621+0000] {logging_mixin.py:190} WARNING - Registered model 'adult-income-classifier' already exists. Creating a new version of this model...
+[2026-12-22T18:11:13.676+0000] {logging_mixin.py:190} WARNING - 2026/12/22 18:11:13 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: adult-income-classifier, version 4
+[2026-12-22T18:11:13.678+0000] {logging_mixin.py:190} WARNING - Created version '4' of model 'adult-income-classifier'.
+[2026-12-22T18:11:13.697+0000] {logging_mixin.py:190} WARNING - 2026/12/22 18:11:13 INFO mlflow.tracking._tracking_service.client: 🏃 View run candidate_model at: http://host.docker.internal:5000/#/experiments/2/runs/1b1b9fde38a246b6a8b4c0b5547905b4.
+[2026-12-22T18:11:13.699+0000] {logging_mixin.py:190} WARNING - 2026/12/22 18:11:13 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://host.docker.internal:5000/#/experiments/2.
+[2026-12-22T18:11:13.771+0000] {logging_mixin.py:190} INFO - Staging model version: 4
+[2026-12-22T18:11:13.774+0000] {python.py:240} INFO - Done. Returned value was: 4
+[2026-12-22T18:11:13.817+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-22T18:11:13.818+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=ml_retraining_pipeline, task_id=register_model, run_id=scheduled__2026-12-21T00:00:00+00:00, execution_date=20261221T000000, start_date=20261222T181055, end_date=20261222T181113
+[2026-12-22T18:11:13.952+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-22T18:11:14.156+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-22T18:11:14.164+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

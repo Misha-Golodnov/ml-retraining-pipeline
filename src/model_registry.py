@@ -182,6 +182,43 @@ def register_staging_model():
 
 
 
+def promote_model(version):
+
+    mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
+
+    client = MlflowClient()
+
+    model_version = client.get_model_version(
+        name=MODEL_NAME,
+        version=str(version)
+    )
+
+    if model_version.current_stage == "Production":
+        print(
+            f"Model version {version} "
+            f"is already in Production"
+        )
+
+        return
+
+    if model_version.current_stage != "Staging":
+        raise ValueError(
+            "Model must be in Staging"
+        )
+
+    client.transition_model_version_stage(
+        name=MODEL_NAME,
+        version=str(version),
+        stage="Production",
+        archive_existing_versions=True
+    )
+
+    print(
+        f"Model version {version} "
+        f"promoted to Production"
+    )
+
+
 def main():
     register_staging_model()
 
